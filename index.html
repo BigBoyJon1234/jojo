@@ -2,6 +2,7 @@
 <html lang="da">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JoJo's Bizarre Party</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
@@ -18,7 +19,7 @@
   }
   #game-container {
     position: relative;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.85);
     border: 3px solid #4a3570;
     border-radius: 12px;
     overflow: hidden;
@@ -79,7 +80,7 @@ const keys = new Set();
 let screen = 'TITLE'; // TITLE, CHARACTER_SELECT, LEVEL_SELECT, PLAYING, ROUND_OVER, MATCH_OVER
 let selectedLevel = 0; // 0: DIO_PALACE, 1: LISA_TRAINING, 2: DEATH13_PARK
 let p1Choice = 0, p2Choice = 1;
-let scores =;
+let scores = new Array(2).fill(0);
 const WIN_SCORE = 5;
 
 let players = [];
@@ -178,8 +179,8 @@ function buildLevel(lvl) {
     setBanner("DIO'S PALACE - Klatr op gennem pig-skakterne!");
     const c = '#97694b';
     const wCol = '#6b4c5e';
-    // Start-gulv
     platforms.push({ x: 0, y: 600, w: 240, h: 80, color: c });
+
     // Første Wall-jump skakt
     platforms.push({ x: 220, y: 240, w: 25, h: 360, color: wCol });
     platforms.push({ x: 100, y: 180, w: 25, h: 330, color: wCol });
@@ -223,7 +224,7 @@ function buildLevel(lvl) {
     platforms.push({ x: 450, y: 220, w: 140, h: 18, color: c });
     traps.push({ x: 500, y: 180, w: 42, h: 42, type: 'SAW' });
 
-    // Dobbelt wall-jump tårn 2 (fra bunden og op!)
+    // Dobbelt wall-jump tårn 2
     platforms.push({ x: 640, y: 320, w: 110, h: 18, color: c });
     platforms.push({ x: 780, y: 130, w: 22, h: 480, color: wCol });
     platforms.push({ x: 910, y: 90, w: 22, h: 460, color: wCol });
@@ -265,9 +266,8 @@ function buildLevel(lvl) {
 
 function killPlayer(p, reason) {
   if (p.deadTimer > 0) return;
-  p.deadTimer = 45; // Respawn delay
+  p.deadTimer = 45;
   setBanner(`${CAST[p.character].name} ${reason}!`, 90);
-  // Eksplosion af partikler ved død
   for (let i = 0; i < 32; i++) {
     const a = Math.random() * Math.PI * 2;
     const spd = 2 + Math.random() * 6;
